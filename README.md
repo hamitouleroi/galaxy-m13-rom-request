@@ -1,11 +1,14 @@
 # Samsung Galaxy M13 — ROM request (SM-M135F/DSN)
 
-**This repository is a request, not a project.** I am not a developer and I cannot build Android.
-I own the phone. I want a modern Android on it and I am asking a developer to do the port.
+**This repository is a request, not a project.**
+
+I am a software developer, but **not an Android ROM developer**. I cannot do the
+device bring-up, and I do not flash unfinished builds on my only phone.
+I am asking a developer who can build and test this **on their own device**.
 
 Goal: **Android 17, native (LineageOS, crDroid, PixelExperience or a One UI port — I do not mind which),
-working every day: 4G/LTE calls and data, Wi-Fi, Bluetooth, NFC, camera (front and back), fingerprint,
-sound, sensors, charging, encryption.**
+tested by the person who builds it, with everything working: 4G/LTE calls and data, Wi-Fi, Bluetooth,
+NFC, camera (front and back), fingerprint, sound, sensors, charging, encryption.**
 
 ---
 
@@ -38,7 +41,7 @@ Do not confuse it with the **M13 5G (SM-M136B)**. That is a different phone and 
 ## What is missing
 
 - A **device + vendor + kernel tree that boots a recent LineageOS** (or a One UI port).
-- A maintainer who wants to keep it updated.
+- A maintainer who owns the phone and tests on it.
 - That is all. Flashing is not the blocker: TWRP works today.
 
 ## Useful starting points — same SoC, so most of the work is done
@@ -52,20 +55,24 @@ Do not confuse it with the **M13 5G (SM-M136B)**. That is a different phone and 
 - GSIs reported to boot on this SoC family: LineageOS (AndyYan 21 and 23), Evolution X, Axion,
   Infinity X, Voltage. Reported failing: crDroid, PixelExperience, PixelOS.
 
-## What I offer
+## What I cannot do
 
-- One **SM-M135F/DSN**, bootloader unlocked, kept free for flashing.
-- **Same-day testing**: I flash any build you send and return logcat, dmesg, photos of the screen,
-  and a written report in French and English.
-- Testing of the full list: calls, 4G data, Wi-Fi, Bluetooth, NFC, both cameras, fingerprint, sound,
-  sensors, battery drain, charging, encryption.
-- I accept data loss. I know an IMEI loss is possible with a GSI.
-- I answer fast. I do not ask for ETAs.
+- I cannot write the device, vendor or kernel tree. This is not my field.
+- I will not flash test builds. I will not risk my only phone on an unfinished ROM,
+  and a phone that stays half broken is no help to you.
+
+## What I can do
+
+- **Help around the ROM**, which is work you should not spend time on:
+  build scripts, GitHub Actions, release pages and notes, documentation in French and English,
+  a simple download page, issue triage.
+- **Install your build once you say it is final**, then report bugs like a normal user.
+- Answer questions about the phone: partitions, stock build, region, CSC.
 
 ## What I ask
 
-1. Tell me if you take this device, so I stop asking.
-2. Say what you need from the phone (dumps, partitions, blobs, stock build) and I run it the same day.
+1. A developer who owns an SM-M135F/DSN (or can get one) and can test on it.
+2. A clear "no" if that is the answer, so this page stays honest.
 3. If you already started an `m13` tree, post the link here.
 
-Open an issue to answer. Any answer is useful, even "no".
+Open an issue to answer.
