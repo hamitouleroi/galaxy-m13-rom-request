@@ -1,10 +1,15 @@
-# Samsung Galaxy M13 — a ROM for every owner (SM-M135F/DSN)
+# Samsung Galaxy M13 SM-M135F/DSN — a ROM for every owner of this exact model
 
-**This page is not for me. It is for everyone who owns this phone.**
+**One model only: `SM-M135F/DSN` (Galaxy M13 4G, codename `m13`).**
 
-People bought the M13 in good faith. It shipped with Android 12, reached Android
-14, and no Android 17 is planned for it. Many of these phones are still in use,
-and each one will stop receiving security updates.
+Not the M13 5G (`SM-M136B`). Not the `SM-M135M`. Not another Samsung. This page is
+about one phone, the one I own and the one other people own.
+
+**This page is not for me. It is for everyone who owns an SM-M135F/DSN.**
+
+The phone shipped with Android 12, reached Android 14, and no Android 17 is planned
+for it. Many of these phones are still in use, and each one will stop receiving
+security updates.
 
 I am one of those owners. I am a software developer, but **not an Android ROM
 developer**: I cannot do the device bring-up, and I do not flash unfinished builds
@@ -14,14 +19,12 @@ on my only phone. So I am asking the people who can.
 
 ## Who this helps
 
-- **SM-M135F and SM-M135F/DSN** owners, stuck on Android 14.
-- **SM-M135M** owners (Brazil and other markets) — same phone, same problem.
-- The whole **Exynos 850** family, because it shares the platform: A12s, M12,
-  A21s, F12s, A13, M13, F13, A04s, XCover 5, A145F. A tree that works here is a
-  starting point for those phones too.
+- **Owners of `SM-M135F/DSN`**, and only them. Every one of them gets the same
+  result: a phone that can leave Android 14.
+- A developer who wants a small, well-defined target: one model, one SoC, one
+  userspace, a known list of 16 checks.
 
-That is the point of this page: one port, many phones, and not one person
-served.
+One port, every `SM-M135F/DSN` still in use.
 
 ---
 
@@ -63,11 +66,11 @@ answers about the phone. Free, and you can refuse it.
 
 ---
 
-## Why 16 checks, and why they matter to everyone
+## Why 16 checks, and why they matter to every owner
 
 A ROM that boots is not a phone people can live with. These checks are the
 difference between "a build exists" and "an owner can switch and keep the phone".
-They are not my taste: skip one, and the build is useless to most owners.
+Skip one, and the build is useless to most `SM-M135F/DSN` owners.
 
 1. **Boot:** 10 cold starts in a row reach the home screen. No bootloop.
 2. **Calls:** incoming and outgoing, sound both ways, on 2G, 3G and 4G.
@@ -86,17 +89,17 @@ They are not my taste: skip one, and the build is useless to most owners.
 15. **Updates:** a second build installs over the first without a wipe.
 16. **Real use:** 7 full days as a daily phone, no random reboot, no fatal crash.
 
-Target is **Android 17**. If 32-bit makes Android 17 impossible on this phone, say
+Target is **Android 17**. If 32-bit makes Android 17 impossible on this model, say
 it with the reason and give the newest Android that passes all 16. A clear no
 helps everyone who reads this page later.
 
 ---
 
-## The device
+## The device — SM-M135F/DSN
 
 | | |
 |---|---|
-| Model | SM-M135F/DSN |
+| Model | **SM-M135F/DSN** (dual SIM) |
 | Name | Galaxy M13 (4G) |
 | Codename | `m13` |
 | SoC | Exynos 850 (8 nm), Mali-G52 |
@@ -105,14 +108,12 @@ helps everyone who reads this page later.
 | Shipped with | Android 12, One UI Core 4.1 |
 | Stock now | One UI 6.1, Android 14, no Android 17 planned |
 
-Not the **M13 5G (SM-M136B)**. That is a different phone and has nothing at all.
-
-## What already exists (checked December 2026)
+## What already exists for this model (checked December 2026)
 
 - **Recovery:** unofficial TWRP v3 by physwizz, built from an **E135F U6**
   recovery image: https://github.com/physwizz/m13-TWRP-11-dt/releases
-  Shared with the F13 because the SoC is the same. Not built from a M13 image,
-  and it targets one firmware binary. No official TWRP exists.
+  Not built from an `SM-M135F/DSN` image, and it targets one firmware binary.
+  No official TWRP exists.
 - **Device trees:** TWRP only —
   https://github.com/twrpdtgen/android_device_samsung_m13 (branch
   `m13nsxx-…-M135FXXSCEYK2`, which matches this model) and
@@ -121,18 +122,22 @@ Not the **M13 5G (SM-M136B)**. That is a different phone and has nothing at all.
   https://t.me/a127f_res and
   https://xdaforums.com/t/exynos-850-resources-twrps-kernels.4546963
 
-These people did real work already, for free. Any port starts from their work.
+These people did real work already, for free. Any port for this model starts from
+their work.
 
-## What is missing
+## What is missing for this model
 
-- A device + vendor + kernel tree that boots a recent LineageOS.
+- A device + vendor + kernel tree that boots a recent LineageOS on `SM-M135F/DSN`.
 - A kernel rebuilt from Samsung sources for the new Android.
-- Someone who owns an M13 and wants to maintain it for everyone.
+- Someone who owns this model and wants to maintain it for every owner.
 
-## Useful starting points — same SoC
+## Code starting points
 
-- SM-A135F LineageOS tree, `lineage-24.0`: https://github.com/Samsung-Galaxy-A13-A135F-Development/android_device_samsung_a13
-- SM-A135F tree: https://github.com/VThang51/android_device_samsung_a13xxv
+The A13 (`SM-A135F`) has the same SoC and real LineageOS trees. It is the closest
+base to copy from for `m13`. These links are references, not devices to support.
+
+- https://github.com/Samsung-Galaxy-A13-A135F-Development/android_device_samsung_a13 (`lineage-24.0`)
+- https://github.com/VThang51/android_device_samsung_a13xxv
 - 32-bit limit, closed by Google as infeasible: https://issuetracker.google.com/issues/478392163
 - GSIs reported to boot on this SoC: LineageOS (AndyYan 21 and 23), Evolution X,
   Axion, Infinity X, Voltage. Failing: crDroid, PixelExperience, PixelOS.
@@ -140,4 +145,4 @@ These people did real work already, for free. Any port starts from their work.
 ## How to answer
 
 Open an issue. A start, a plan, a link, or a clear no. All of them help the next
-owner who reads this page.
+owner of an `SM-M135F/DSN` who reads this page.
