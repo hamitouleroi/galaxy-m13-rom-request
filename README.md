@@ -17,6 +17,30 @@ on my only phone. So I am asking the people who can.
 
 ---
 
+## Age and 32-bit are not the reason
+
+A Samsung Galaxy S2 from **2011** runs Android 17 today. Unofficial LineageOS 24.0,
+maintained by rINanDO, on a phone with a **32-bit** Exynos 4210 and a **kernel 3.0**.
+
+The status of that port, in the maintainer's own words: the ROM builds and boots to
+the home screen with SELinux enforcing. Working: display, Wi-Fi, camera preview,
+video recording with sound, hardware video playback, GPS, calls with volume, SMS,
+mobile data, Bluetooth audio, FM radio with RDS, Magisk.
+
+- Patches and instructions: https://github.com/rINanDO/galaxys2-patches/tree/main/LOS-24.0
+- XDA thread « [UNOFFICIAL][17.0][r1][I9100] LineageOS 24.0 [STABLE] »:
+  https://forum.xda-developers.com/t/rom-unofficial-17-0-r1-i9100-lineageos-24-0-stable.4810440/
+- Build of 13 Nov 2026: `lineage-24.0-20261113-UNOFFICIAL-i9100.zip`
+
+So "Android 17 is impossible on a 32-bit phone" is not true. A phone 14 years older,
+with a kernel three major versions behind, has it. The M13 has a 32-bit userspace
+on a 64-bit Exynos 850 and a 4.19 kernel — a better starting point than the S2.
+
+What is true: it takes a maintainer with the phone in hand, and it takes months.
+That is the whole request.
+
+---
+
 ## Who this helps
 
 - **Owners of `SM-M135F/DSN`**, and only them. Every one of them gets the same
@@ -30,14 +54,11 @@ One port, every `SM-M135F/DSN` still in use.
 
 ## You are not working for me
 
-Read this before you say yes.
-
 - **The work is yours.** Your repo, your commits, your name on the release page.
   Fork this request, ignore it, or start from your own tree — all fine.
 - **You keep the credit and the ownership.** I am not a maintainer and I do not
   want to be one. Once the ROM works, you decide what happens next.
-- **No deadlines.** I do not ask for ETAs, and I do not chase you. A project like
-  this takes months, and that is normal.
+- **No deadlines.** I do not ask for ETAs, and I do not chase you.
 - **Your donations stay yours.** If you open a donation link, it goes to you and I
   will share it. I am not collecting money for this.
 - **I do not touch your code.** I do not review it, I do not request changes.
@@ -89,9 +110,8 @@ Skip one, and the build is useless to most `SM-M135F/DSN` owners.
 15. **Updates:** a second build installs over the first without a wipe.
 16. **Real use:** 7 full days as a daily phone, no random reboot, no fatal crash.
 
-Target is **Android 17**. If 32-bit makes Android 17 impossible on this model, say
-it with the reason and give the newest Android that passes all 16. A clear no
-helps everyone who reads this page later.
+Target is **Android 17**. If 32-bit makes Android 17 impossible on this model, show
+why on this model — the S2 above shows 32-bit alone is not the answer.
 
 ---
 
@@ -104,6 +124,7 @@ helps everyone who reads this page later.
 | Codename | `m13` |
 | SoC | Exynos 850 (8 nm), Mali-G52 |
 | Userspace | 32-bit, 64-bit binder (`arm32_binder64`) |
+| Kernel | 4.19 |
 | RAM / storage | 4 GB / 64–128 GB |
 | Shipped with | Android 12, One UI Core 4.1 |
 | Stock now | One UI 6.1, Android 14, no Android 17 planned |
