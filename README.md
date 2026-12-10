@@ -1,40 +1,73 @@
-# Samsung Galaxy M13 — ROM request (SM-M135F/DSN)
+# Samsung Galaxy M13 — a ROM for every owner (SM-M135F/DSN)
 
-**This repository is a request, not a project.**
+**This page is not for me. It is for everyone who owns this phone.**
 
-I am a software developer, but **not an Android ROM developer**. I cannot do the
-device bring-up, and I do not flash unfinished builds on my only phone.
-I am asking a developer who can build it and test it **on their own device**.
+People bought the M13 in good faith. It shipped with Android 12, reached Android
+14, and no Android 17 is planned for it. Millions of these phones are still in
+use, and every one of them will stop receiving security updates.
 
-Two things are true at the same time:
+I am one of those owners. I am a software developer, but **not an Android ROM
+developer**: I cannot do the device bring-up, and I do not flash unfinished builds
+on my only phone. So I am asking the people who can.
 
-- **I accept a project start.** You do not have to arrive with a finished ROM.
-- **I switch only when every check passes.** The 16 checks are for the day I use
-  it as my daily phone, not for your first commit.
+---
+
+## Who this helps
+
+- **SM-M135F and SM-M135F/DSN** owners, stuck on Android 14.
+- **SM-M135M** owners (Brazil and other markets) — same phone, same problem.
+- The whole **Exynos 850** family, because it shares the platform: A12s, M12,
+  A21s, F12s, A13, M13, F13, A04s, XCover 5, A145F. A tree that works here is a
+  starting point for those phones too.
+
+That is the point of this page: one port, many phones, and not one person
+served.
+
+---
+
+## You are not working for me
+
+Read this before you say yes.
+
+- **The work is yours.** Your repo, your commits, your name on the release page.
+  Fork this request, ignore it, or start from your own tree — all fine.
+- **You keep the credit and the ownership.** I am not a maintainer and I do not
+  want to be one. Once the ROM works, you decide what happens next.
+- **No deadlines.** I do not ask for ETAs, and I do not chase you. A project like
+  this takes months, and that is normal.
+- **Your donations stay yours.** If you open a donation link, it goes to you and I
+  will share it. I am not collecting money for this.
+- **I do not touch your code.** I do not review it, I do not request changes.
+- **I step back when it works.** You are the maintainer. I am a user who asked,
+  and who helps around the ROM for free, if you want that help.
+
+Nobody owes me anything. If no developer takes this, nothing happens and my phone
+stays on Android 14. That is a real possible outcome, and I accept it.
 
 ---
 
 ## I accept a project start
 
-A beginning counts. Any of these is a real answer to this page:
+You do not have to arrive with a finished ROM. Any of these counts as an answer:
 
 - a first commit with a device tree, even if it does not build yet;
 - a tree that builds and fails at boot;
 - a kernel that compiles from Samsung sources for a recent Android;
-- a TWRP or recovery that mounts `/data` on a recent firmware;
-- a draft pull request, an issue with your plan, or a link to your branch;
+- a recovery that mounts `/data` on a recent firmware;
+- a draft pull request, a plan in an issue, a link to your branch;
 - "I started, here is where I am blocked."
 
 If you start, I work around you: build scripts, GitHub Actions, release pages and
 notes, documentation in French and English, a download page, issue triage, and
-answers about the phone. I do not touch your code, and I do not ask for ETAs.
-
-What I will not do: install a half-working build and call it done. That is the
-only line.
+answers about the phone. Free, and you can refuse it.
 
 ---
 
-## Definition of done — all 16 checks, on the phone, by the developer
+## Why 16 checks, and why they matter to everyone
+
+A ROM that boots is not a phone people can live with. These checks are the
+difference between "a build exists" and "an owner can switch and keep the phone".
+They are not my taste: skip one, and the build is useless to most owners.
 
 1. **Boot:** 10 cold starts in a row reach the home screen. No bootloop.
 2. **Calls:** incoming and outgoing, sound both ways, on 2G, 3G and 4G.
@@ -47,17 +80,15 @@ only line.
 9. **Fingerprint:** unlocks, 50 tries in a row, no failure.
 10. **Sound:** speaker, earpiece, microphone and jack all clean.
 11. **Sensors:** screen turns off during a call, auto brightness moves.
-12. **Battery:** charges to 100 %, and loses under 3 % over 8 hours asleep.
+12. **Battery:** charges to 100 %, loses under 3 % over 8 hours asleep.
 13. **Security:** encryption on, lock screen works, no warning on boot.
 14. **Recovery:** the recovery reflashes this ROM and installs Magisk.
 15. **Updates:** a second build installs over the first without a wipe.
 16. **Real use:** 7 full days as a daily phone, no random reboot, no fatal crash.
 
-If one item fails, the build is not final. "Works for me" is not a test.
-
 Target is **Android 17**. If 32-bit makes Android 17 impossible on this phone, say
-it with the reason and give the newest Android that passes all 16. A clear no is
-a good answer; "maybe" is not.
+it with the reason and give the newest Android that passes all 16. A clear no
+helps everyone who reads this page later.
 
 ---
 
@@ -90,11 +121,13 @@ Not the **M13 5G (SM-M136B)**. That is a different phone and has nothing at all.
   https://t.me/a127f_res and
   https://xdaforums.com/t/exynos-850-resources-twrps-kernels.4546963
 
+These people did real work already, for free. Any port starts from their work.
+
 ## What is missing
 
 - A device + vendor + kernel tree that boots a recent LineageOS.
 - A kernel rebuilt from Samsung sources for the new Android.
-- A maintainer who owns the phone and tests on it.
+- Someone who owns an M13 and wants to maintain it for everyone.
 
 ## Useful starting points — same SoC
 
@@ -103,25 +136,8 @@ Not the **M13 5G (SM-M136B)**. That is a different phone and has nothing at all.
 - 32-bit limit, closed by Google as infeasible: https://issuetracker.google.com/issues/478392163
 - GSIs reported to boot on this SoC: LineageOS (AndyYan 21 and 23), Evolution X,
   Axion, Infinity X, Voltage. Failing: crDroid, PixelExperience, PixelOS.
-  None passes the 16 checks, which is why a real tree is needed.
 
-## What I cannot do
+## How to answer
 
-- I cannot write the device, vendor or kernel tree. This is not my field.
-- I will not flash test builds on my only phone.
-
-## What I can do
-
-- Build scripts, GitHub Actions, release pages and notes, docs in French and
-  English, a download page, issue triage.
-- Install the final build, go through all 16 checks with you, and report what
-  fails, with logs and screenshots.
-- Answer questions about the phone: build number, region, CSC, sensors.
-
-## What I ask
-
-1. Say yes or no. If yes, say which Android version can pass the 16 checks.
-2. A first commit or a plan is enough to count as a start.
-3. If you already started an `m13` tree, post the link here.
-
-Open an issue to answer.
+Open an issue. A start, a plan, a link, or a clear no. All of them help the next
+owner who reads this page.
