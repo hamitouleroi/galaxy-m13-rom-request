@@ -3,8 +3,8 @@
 **This page is not for me. It is for everyone who owns this phone.**
 
 People bought the M13 in good faith. It shipped with Android 12, reached Android
-14, and no Android 17 is planned for it. Millions of these phones are still in
-use, and every one of them will stop receiving security updates.
+14, and no Android 17 is planned for it. Many of these phones are still in use,
+and each one will stop receiving security updates.
 
 I am one of those owners. I am a software developer, but **not an Android ROM
 developer**: I cannot do the device bring-up, and I do not flash unfinished builds
